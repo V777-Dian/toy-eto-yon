@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            color: #4CAF50;
+            margin-right: 5px;
+            font-size: 32px;
+        }
+        
+        .logo-text {
+            color: #333;
+        }
+        
+        .logo-sub {
+            font-size: 12px;
+            color: #666;
+            display: block;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+        
+        /* Navigation */
+        .nav {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            padding: 10px 0;
+            display: block;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #4CAF50;
+        }
+        
+        /* Dropdown */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            min-width: 600px;
+            padding: 20px;
+            display: none;
+            z-index: 1000;
+            margin-top: 10px;
+        }
+        
+        .nav-item:hover .dropdown {
+            display: block;
+        }
+        
+        .dropdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px 30px;
+        }
+        
+        .dropdown-item {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        
+        .dropdown-item:hover {
+            color: #4CAF50;
+        }
+        
+        /* Search in header */
+        .header-search {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-input-header {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            width: 250px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .search-btn-header {
+            background: none;
+            border: none;
+            color: #999;
+            margin-left: -35px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #4CAF50;
+        }
+        
+        .subscribe-form {
+            display: flex;
+            margin-top: 10px;
+        }
+        
+        .subscribe-form input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+        
+        .subscribe-form button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding: 30px 20px 0;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .footer-logo {
+            text-align: right;
+        }
+        
+        .footer-logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .footer-logo-text span {
+            color: #4CAF50;
+        }
+        
+        .footer-desc {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+  </style>
+</head>
+<body>
+      <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">▶</span>
+                <div>
+                    <span class="logo-text">SUL ▶ SOK TV</span>
+                    <span class="logo-sub">Watch Your Favorite Movies Online</span>
+                </div>
+            </a>
+            
+            <nav class="nav">
+                <div class="nav-item">
+                    <a href="home.html" class="nav-link">Home</a>
+                </div>
+                <div class="nav-item">
+                    <a href="genres.html" class="nav-link">Genres</a>
+                    <div class="dropdown">
+                        <div class="dropdown-grid">
+                            <a href="#" class="dropdown-item">Action</a>
+                            <a href="#" class="dropdown-item">Family</a>
+                            <a href="#" class="dropdown-item">Mythological</a>
+                            <a href="#" class="dropdown-item">Sport</a>
+                            <a href="#" class="dropdown-item">Action & Adventure</a>
+                            <a href="#" class="dropdown-item">Fantasy</a>
+                            <a href="#" class="dropdown-item">News</a>
+                            <a href="#" class="dropdown-item">Talk-Show</a>
+                            <a href="#" class="dropdown-item">Adventure</a>
+                            <a href="#" class="dropdown-item">Film-Noir</a>
+                            <a href="#" class="dropdown-item">Psychological</a>
+                            <a href="#" class="dropdown-item">Thriller</a>
+                            <a href="#" class="dropdown-item">Animation</a>
+                            <a href="#" class="dropdown-item">Game-Show</a>
+                            <a href="#" class="dropdown-item">Reality</a>
+                            <a href="#" class="dropdown-item">TV Movie</a>
+                            <a href="#" class="dropdown-item">Biography</a>
+                            <a href="#" class="dropdown-item">History</a>
+                            <a href="#" class="dropdown-item">Reality-TV</a>
+                            <a href="#" class="dropdown-item">TV Show</a>
+                            <a href="#" class="dropdown-item">Comedy</a>
+                            <a href="#" class="dropdown-item">Horror</a>
+                            <a href="#" class="dropdown-item">Romance</a>
+                            <a href="#" class="dropdown-item">Vito Glazers</a>
+                            <a href="#" class="dropdown-item">Comedy</a>
+                            <a href="#" class="dropdown-item">Jen Statsky</a>
+                            <a href="#" class="dropdown-item">Sci-Fi</a>
+                            <a href="#" class="dropdown-item">War</a>
+                            <a href="#" class="dropdown-item">Costume</a>
+                            <a href="#" class="dropdown-item">Kungfu</a>
+                            <a href="#" class="dropdown-item">Sci-Fi & Fantasy</a>
+                            <a href="#" class="dropdown-item">Western</a>
+                            <a href="#" class="dropdown-item">Crime</a>
+                            <a href="#" class="dropdown-item">Music</a>
+                            <a href="#" class="dropdown-item">Science Fiction</a>
+                            <a href="#" class="dropdown-item">Documentary</a>
+                            <a href="#" class="dropdown-item">Musical</a>
+                            <a href="#" class="dropdown-item">Short</a>
+                            <a href="#" class="dropdown-item">Drama</a>
+                            <a href="#" class="dropdown-item">Mystery</a>
+                            <a href="#" class="dropdown-item">Sitcom</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="" class="nav-link">Country</a>
+                    <div class="dropdown" style="min-width: 500px;">
+                        <div class="dropdown-grid" style="grid-template-columns: repeat(3, 1fr);">
+                            <a href="#" class="dropdown-item">Canada</a>
+                            <a href="#" class="dropdown-item">Iceland</a>
+                            <a href="#" class="dropdown-item">Japan</a>
+                            <a href="#" class="dropdown-item">Spain</a>
+                            <a href="#" class="dropdown-item">United States</a>
+                            <a href="#" class="dropdown-item">Germany</a>
+                            <a href="#" class="dropdown-item">South Africa</a>
+                            <a href="#" class="dropdown-item">Belgium</a>
+                            <a href="#" class="dropdown-item">Denmark</a>
+                            <a href="#" class="dropdown-item">Australia</a>
+                            <a href="#" class="dropdown-item">Philippines</a>
+                            <a href="#" class="dropdown-item">Poland</a>
+                            <a href="#" class="dropdown-item">France</a>
+                            <a href="#" class="dropdown-item">United Kingdom</a>
+                            <a href="#" class="dropdown-item">Portugal</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="movies.html" class="nav-link">Movies</a>
+                </div>
+                <div class="nav-item">
+                    <a href="tvseries.html" class="nav-link">TV-Series</a>
+                </div>
+                <div class="nav-item">
+                    <a href="topimdb.html" class="nav-link">Top IMDB</a>
+                </div>
+            </nav>
+            
+            <div class="header-search">
+                <input type="text" class="search-input-header" placeholder="Search movies or series">
+                <button class="search-btn-header">🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>SUL ▶ SOK TV</h3>
+                <ul>
+                    <li><a href="movies.html">Movies</a></li>
+                    <li><a href="tvseries.html">TV-Series</a></li>
+                    <li><a href="faqs.html">FAQ's</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Genres</h3>
+                <ul>
+                    <li><a href="romance.html">Romance</a></li>
+                    <li><a href="thriller.html">Thriller</a></li>
+                    <li><a href="tv_movies.html">TV Movie</a></li>
+                    <li><a href="Adventure.html">Adventure</a></li>
+                    <li><a href="Mystery.html">Mystery</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Country</h3>
+                <ul>
+                    <li><a href="Canada.html">Canada</a></li>
+                    <li><a href="United States.html">United States</a></li>
+                    <li><a href="Denmark.html">Denmark</a></li>
+                    <li><a href="France.html">France</a></li>
+                    <li><a href="Iceland.html">Iceland</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Subscribe</h3>
+                <p style="color: #aaa; font-size: 13px; margin-bottom: 10px;">Subscribe to the SUL ▶ SOK TV mailing list to receive updates on movies, tv-series and news of top movies.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Put your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-content" style="margin-top: 40px;">
+            <div class="footer-column" style="grid-column: span 3;">
+                <div class="footer-logo">
+                    <div class="footer-logo-text">SUL <span>▶</span> SOK TV</div>
+                    <div class="footer-desc">Watch Your Favorite Movies Online</div>
+                </div>
+            </div>
+            <div class="footer-column">
+                <p style="color: #aaa; font-size: 12px; line-height: 1.6;">SUL ▶ SOK TV - Watch Movies Online For Free and Download the latest movies without Registration at SULSOKTV.net</p>
+                <p style="color: #666; font-size: 11px; margin-top: 10px;">Disclaimer: This site does not store any files on its server. All contents are provided by non-affiliated third parties.</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            Copyright © 2026 SULSOKTV.net. All Rights Reserved
+        </div>
+    </footer>   
+</body>
+</html>
